@@ -1,6 +1,6 @@
 package models.matrix
 
-class CharMatrix(rows: Int, columns: Int) : Matrix<Char>(rows, columns, '.') {
+class CharMatrix(rows: Int, columns: Int, defaultValue: Char = '.') : Matrix<Char>(rows, columns, defaultValue) {
     override fun toString(): String {
         var output = "\n"
         for (i in 0 until rows) {
