@@ -42,6 +42,18 @@ open class Matrix<T>(val rows: Int, val columns: Int, private val defaultValue: 
         return items.toList()
     }
 
+    fun findPosition(predicate: (T) -> Boolean): Vector2D {
+        for (i in 0 until rows) {
+            for (j in 0 until columns) {
+                val value = values[i][j]
+                if (value != null && predicate(value)) {
+                    return Vector2D(i, j)
+                }
+            }
+        }
+        throw Exception("Element with given predicate is not in the collection")
+    }
+
     fun find(predicate: (T) -> Boolean): T {
         for (i in 0 until rows) {
             for (j in 0 until columns) {
