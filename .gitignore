@@ -7,3 +7,6 @@
 *.class
 
 **/input/
+.DS_Store
+.idea/
+target/
