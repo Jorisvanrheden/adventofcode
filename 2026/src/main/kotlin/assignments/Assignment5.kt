@@ -55,49 +55,44 @@ class Assignment5 : Assignment(5) {
     }
 
     data class Key(
-        val result: Int,
+        val value: Int,
         val instructionCount: Int,
     )
 
     private fun traverseOptions(
-        previousResult: Int,
-        instructionCount: Int,
-        maxInstructionCount: Int,
+        maxInstructionCount: Int? = null,
         maxDigitCount: Int? = null,
-        dp: MutableSet<Key> = mutableSetOf(),
-    ): MutableSet<Key> {
-        if (instructionCount >= maxInstructionCount) {
-            return dp
-        }
+    ): MutableSet<Int> {
+        val visited = mutableSetOf<Int>()
+        val queue = mutableListOf<Key>()
 
-        if (dp.contains(Key(previousResult, instructionCount - 1))) {
-            return dp
-        }
+        queue.add(Key(0, 0))
 
-        instructions.forEach {
-            val nextResult = modify(previousResult, it)
+        while (queue.isNotEmpty()) {
+            val current = queue.removeFirst()
+            if (current.value in visited) continue
+            if (maxInstructionCount != null && current.instructionCount > maxInstructionCount) continue
 
-            if (maxDigitCount == null || nextResult.toString().length <= maxDigitCount) {
-                traverseOptions(nextResult, instructionCount + 1, maxInstructionCount, maxDigitCount, dp)
-                dp.add(Key(nextResult, instructionCount))
+            instructions.forEach {
+                val next = modify(current.value, it)
+                if (maxDigitCount == null || next.toString().length <= maxDigitCount) {
+                    queue.add(Key(next, current.instructionCount + 1))
+                }
             }
+            visited.add(current.value)
         }
 
-        return dp
+        return visited
     }
 
     override fun calculateSolutionA(): String {
-        return traverseOptions(0, 0, 3)
-            .map { it.result }
-            .distinct()
+        return traverseOptions(maxInstructionCount = 3)
             .sum()
             .toString()
     }
 
     override fun calculateSolutionB(): String {
-        return traverseOptions(0, 0, 1000, 4)
-            .map { it.result }
-            .distinct()
+        return traverseOptions(maxDigitCount = 4)
             .sum()
             .toString()
     }
