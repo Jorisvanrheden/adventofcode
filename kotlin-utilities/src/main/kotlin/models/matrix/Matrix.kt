@@ -8,11 +8,31 @@ data class Node(
     var neighbors: List<Vector2D> = emptyList(),
 )
 
-open class Matrix<T>(val rows: Int, val columns: Int, private val defaultValue: T) {
+open class Matrix<T>(rows: Int, columns: Int, private val defaultValue: T) {
+    var rows = rows
+        private set
+    var columns = columns
+        private set
+
     var values: MutableList<MutableList<T>> = MutableList(rows) { _ ->
         MutableList(columns) { _ ->
             defaultValue
         }
+    }
+
+    fun rotate90degrees() {
+        values = MutableList(columns) { i ->
+            MutableList(rows) { j -> values[rows - 1 - j][i] }
+        }
+        rows = columns.also { columns = rows }
+    }
+
+    fun flipHorizontal() {
+        values.forEach { it.reverse() }
+    }
+
+    fun flipVertical() {
+        values.reverse()
     }
 
     fun isWithinBounds(vector2D: Vector2D): Boolean {
